@@ -15,7 +15,7 @@ needs the same calling convention as `glassrank`.
 
 | Command | Cases |
 | --- | --- |
-| rate | Elo policy; Bayesian policy with provisional newcomers; an active correction (damping, correction, and decline cap all fire); a voided match; a missing prior (error, exit 2) |
+| rate | Elo policy; Bayesian policy with provisional newcomers; an active correction (damping, correction, and decline taper all fire); a voided match; a missing prior (error, exit 2) |
 | predict | One doubles game |
 | forecast | The standard outcome set |
 | replay | Two events with a policy schedule |

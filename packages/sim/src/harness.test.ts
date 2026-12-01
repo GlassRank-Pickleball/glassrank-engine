@@ -32,12 +32,22 @@ describe("runWorld", () => {
     expect(report.driftByQuarter).toHaveLength(2);
   });
 
-  it("after the provisional period, never drops a rating by more than the decline cap", () => {
-    const capped = runWorld("glassrank", world, scheduleOf(GLASSRANK, from));
-    for (const r of capped.playerEvents.filter((x) => x.eventNumber > GLASSRANK.rules.provisionalPeriod.events)) {
-      expect(r.ratingBefore - r.ratingAfter).toBeLessThanOrEqual(GLASSRANK.rules.declineCap.amount + 1e-9);
+  it("after the provisional period, tapers drops past the taper start", () => {
+    const tapered = runWorld("glassrank", world, scheduleOf(GLASSRANK, from));
+    const { startsAt, halfAfter, windowDays } = GLASSRANK.rules.declineTaper;
+    // Even a fall across the whole scale inside one window drops at most this much.
+    const scaleRange = GLASSRANK.scale.max - GLASSRANK.scale.min;
+    const bound = startsAt + halfAfter * (Math.sqrt(1 + (2 * scaleRange) / halfAfter) - 1);
+    const drops = new Map<string, { day: number; amount: number }[]>();
+    for (const r of [...tapered.playerEvents].sort((a, b) => a.day - b.day)) {
+      const mine = drops.get(r.playerId) ?? [];
+      drops.set(r.playerId, mine);
+      if (r.ratingAfter < r.ratingBefore) mine.push({ day: r.day, amount: r.ratingBefore - r.ratingAfter });
+      if (r.eventNumber <= GLASSRANK.rules.provisionalPeriod.events) continue;
+      const inWindow = mine.filter((d) => d.day > r.day - windowDays).reduce((s, d) => s + d.amount, 0);
+      expect(inWindow).toBeLessThanOrEqual(bound + 1e-9);
     }
     const elo = runWorld("elo", world, scheduleOf(ELO_BASELINE, from));
-    expect(elo.games.map((g) => g.outcome)).toEqual(capped.games.map((g) => g.outcome));
+    expect(elo.games.map((g) => g.outcome)).toEqual(tapered.games.map((g) => g.outcome));
   });
 });

@@ -3,24 +3,24 @@
   "policyId": "sim-glassrank-v1-proposal",
   "world": {
     "players": 147,
-    "events": 382,
-    "ratedEvents": 382,
-    "games": 4110,
-    "leagueNights": 362,
-    "tournaments": 20
+    "events": 380,
+    "ratedEvents": 380,
+    "games": 4085,
+    "leagueNights": 359,
+    "tournaments": 21
   },
-  "eventLogHash": "sha256:051c6ca725384f06c8d5afcc8a9b8ab561a03dfc0cdd4d4694bce56022ab4cef",
-  "resultHash": "sha256:f68fc32b71acd685e34b7d1d4729de8bcd940afec94169caa59d66dcb862713f",
+  "eventLogHash": "sha256:9de9e4f1cd30c6f3de5a4b8c6aa7ae1bde755c37a329a4db7d3cc942e5ff8dbf",
+  "resultHash": "sha256:d6f7070302c5f67dfea9545bf970496317c5aad4cc4ef3e79e9a5c01ed42e762",
   "handMadePlayers": [
     {
       "id": "p.rosa",
-      "events": 46,
+      "events": 47,
       "last": {
         "eventId": "north-40.52",
         "series": "north-40",
         "day": 359,
-        "ratingBefore": 3.645162,
-        "rating": 3.604441,
+        "ratingBefore": 3.674261,
+        "rating": 3.711428,
         "trueSkill": 3.749478,
         "provisional": null
       }
@@ -32,8 +32,8 @@
         "eventId": "south-up.52",
         "series": "south-up",
         "day": 360,
-        "ratingBefore": 4.01093,
-        "rating": 4.017653,
+        "ratingBefore": 4.142479,
+        "rating": 4.11102,
         "trueSkill": 3.9,
         "provisional": null
       }

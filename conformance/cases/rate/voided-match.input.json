@@ -253,8 +253,9 @@
           "events": 3,
           "lossMultiplier": 0.5
         },
-        "declineCap": {
-          "amount": 0.15,
+        "declineTaper": {
+          "startsAt": 0.15,
+          "halfAfter": 0.1,
           "windowDays": 30
         },
         "largeGain": {

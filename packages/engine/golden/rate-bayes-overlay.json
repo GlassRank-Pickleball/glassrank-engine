@@ -253,8 +253,9 @@
             "events": 3,
             "lossMultiplier": 0.5
           },
-          "declineCap": {
-            "amount": 0.15,
+          "declineTaper": {
+            "startsAt": 0.15,
+            "halfAfter": 0.1,
             "windowDays": 30
           },
           "largeGain": {
@@ -282,7 +283,7 @@
   },
   "output": {
     "schemaVersion": "0.1.0",
-    "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4",
+    "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e",
     "states": [
       {
         "schemaVersion": "0.1.0",
@@ -312,8 +313,8 @@
           "eventId": "evt-2027-01-09-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       },
       {
@@ -344,8 +345,8 @@
           "eventId": "evt-2027-01-09-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       },
       {
@@ -376,15 +377,15 @@
           "eventId": "evt-2027-01-09-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       },
       {
         "schemaVersion": "0.1.0",
         "playerId": "p-dee",
         "discipline": "doubles",
-        "rating": 2.85,
+        "rating": 2.733257613,
         "evidence": {
           "mu": 2.581392111,
           "sigma": 0.816239597
@@ -396,7 +397,7 @@
           {
             "at": "2027-01-09T14:00:00Z",
             "eventId": "evt-2027-01-09-oakridge-rr",
-            "amount": 0.15
+            "amount": 0.266742387
           }
         ],
         "counts": {
@@ -414,8 +415,8 @@
           "eventId": "evt-2027-01-09-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       }
     ],
@@ -635,12 +636,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": 0.052329818,
               "after": 0.052329818,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -661,9 +663,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
           "overlayId": "correction-2027q1",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       },
       {
@@ -881,12 +883,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": 0.01299905,
               "after": 0.01299905,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -907,9 +910,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
           "overlayId": "correction-2027q1",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       },
       {
@@ -1127,12 +1130,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": 0.132081992,
               "after": 0.132081992,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -1153,9 +1157,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
           "overlayId": "correction-2027q1",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       },
       {
@@ -1170,18 +1174,18 @@
           "sigma": 1
         },
         "after": {
-          "rating": 2.85,
+          "rating": 2.733257613,
           "mu": 2.581392111,
           "sigma": 0.816239597
         },
         "headline": {
-          "delta": -0.15,
+          "delta": -0.266742387,
           "direction": "down",
           "reasons": [
             "first_event",
             "below_expected",
             "decline_damped",
-            "decline_capped"
+            "decline_tapered"
           ],
           "facts": {
             "games_played": 3,
@@ -1221,7 +1225,7 @@
           "protections": [
             "decline_damping",
             "correction_overlay",
-            "decline_cap"
+            "decline_taper"
           ]
         },
         "technical": {
@@ -1377,12 +1381,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": true,
               "before": -0.334886312,
-              "after": -0.15,
+              "after": -0.266742387,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -1390,8 +1395,8 @@
             {
               "rule": "scale_bounds",
               "fired": false,
-              "before": -0.15,
-              "after": -0.15,
+              "before": -0.266742387,
+              "after": -0.266742387,
               "params": {
                 "min": 2,
                 "max": 8
@@ -1403,9 +1408,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "golden-bayes",
-          "policyHash": "sha256:ce8d127ce24715b252c781431843ec4335bd05a54e593be2a5d243eeb61ed984",
+          "policyHash": "sha256:bbe43a02f14a16bc05b3935b0f3fb841c8d3ca577b70d907d2e1e5524b0df76e",
           "overlayId": "correction-2027q1",
-          "inputHash": "sha256:914e258d63c73c723dc5a4f37b3e952cd4683314eac3971f92df38b63c2be0c4"
+          "inputHash": "sha256:00cffef5f6b11ae36c486c850b7d480190214f050404f51dfdaddfed891fd15e"
         }
       }
     ],

@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     title: "Then, the community's rules",
-    body: "Published rules turn the evidence into the rating you see: gains apply in full with a small upward bias, drops are softened and capped each month, returning players are protected, and new players start with a range.",
+    body: "Published rules turn the evidence into the rating you see: gains apply in full with a small upward bias, drops are softened (more so after a rough month), returning players are protected, and new players start with a range.",
   },
   {
     title: "Finally, a receipt",

@@ -30,7 +30,7 @@ const NEUTRAL_RULES: PolicyConfig["rules"] = {
   upwardBias: { gainMultiplier: 1 },
   declineDamping: { lossMultiplier: 1 },
   returningProtection: { awayDays: 3650, events: 1, lossMultiplier: 1 },
-  declineCap: { amount: 10, windowDays: 30 },
+  declineTaper: { startsAt: 10, halfAfter: 10, windowDays: 30 },
   largeGain: { perEventThreshold: 10, minGamesToExceed: 1 },
 };
 const withPolicy = (req: RateRequest, base: PolicyConfig): any => ({ ...clone(req), policy: { base, overlay: null } });
@@ -117,7 +117,7 @@ describe("rate()", () => {
         "correction_overlay",
         "large_gain_hold",
         "held_gain_release",
-        "decline_cap",
+        "decline_taper",
         "scale_bounds",
       ]);
       const sum = r.technical.games.reduce((s, g) => s + g.contribution, 0);

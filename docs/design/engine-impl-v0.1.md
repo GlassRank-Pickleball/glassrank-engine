@@ -82,8 +82,11 @@ change in the estimate.
    `minGamesToExceed` games is held.
 6. **held_gain_release**: held gain is released when later evidence confirms
    it, and forfeited as far as later evidence contradicts it.
-7. **decline_cap**: total drops inside the rolling `windowDays` window never
-   exceed `amount`.
+7. **decline_taper**: drops count in full until the total inside the rolling
+   `windowDays` window reaches `startsAt`. Past it, each further bit of drop
+   counts `1 / (1 + beyond / halfAfter)`, so it never reaches zero. The applied
+   drop is the integral of that multiplier (closed form with one square root),
+   so splitting a drop across events gives the same total.
 8. **scale_bounds**: the rating stays inside the policy's scale.
 
 Every rule is recorded in the receipt with its input, output, and parameters,

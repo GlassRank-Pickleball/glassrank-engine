@@ -964,28 +964,6 @@
                   "rules": {
                     "type": "object",
                     "properties": {
-                      "declineCap": {
-                        "type": "object",
-                        "properties": {
-                          "amount": {
-                            "type": "number",
-                            "maximum": 10,
-                            "exclusiveMinimum": 0,
-                            "description": "Max total decline inside the window."
-                          },
-                          "windowDays": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 366,
-                            "description": "Rolling window length."
-                          }
-                        },
-                        "required": [
-                          "amount",
-                          "windowDays"
-                        ],
-                        "additionalProperties": false
-                      },
                       "declineDamping": {
                         "type": "object",
                         "properties": {
@@ -998,6 +976,35 @@
                         },
                         "required": [
                           "lossMultiplier"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "declineTaper": {
+                        "type": "object",
+                        "properties": {
+                          "halfAfter": {
+                            "type": "number",
+                            "maximum": 10,
+                            "exclusiveMinimum": 0,
+                            "description": "Past startsAt, further drops count 1 / (1 + beyond / halfAfter): half once this much more has dropped. Never zero."
+                          },
+                          "startsAt": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10,
+                            "description": "Total drop inside the window that counts in full."
+                          },
+                          "windowDays": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 366,
+                            "description": "Rolling window length."
+                          }
+                        },
+                        "required": [
+                          "halfAfter",
+                          "startsAt",
+                          "windowDays"
                         ],
                         "additionalProperties": false
                       },
@@ -1091,8 +1098,8 @@
                       }
                     },
                     "required": [
-                      "declineCap",
                       "declineDamping",
+                      "declineTaper",
                       "largeGain",
                       "provisionalPeriod",
                       "returningProtection",

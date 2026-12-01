@@ -10,6 +10,8 @@
  *     comes back down through play, and a correction overlay (a higher loss
  *     multiplier) makes that happen faster.
  *
+ * Drops taper as more of them pile up inside a rolling window, but never stop.
+ *
  * Rules run in a fixed, published order and every one is recorded, fired or not.
  */
 import type { DeclineEntry, EffectivePolicy, RuleApplication, RuleName } from "@glassrank/schema";
@@ -63,12 +65,12 @@ export function applyRules(input: RuleInput): RuleOutput {
   if (provisional) {
     const scale = policy.base.scale;
     const rating = clamp(muAfter, scale.min, scale.max);
-    for (const rule of ["upward_bias", "decline_damping", "returning_protection", "correction_overlay", "large_gain_hold", "held_gain_release", "decline_cap"] as const) {
+    for (const rule of ["upward_bias", "decline_damping", "returning_protection", "correction_overlay", "large_gain_hold", "held_gain_release", "decline_taper"] as const) {
       record(rule, gap, gap, {}, false);
     }
     record("scale_bounds", gap, rating - ratingBefore, { min: scale.min, max: scale.max }, Math.abs(rating - ratingBefore - gap) > 1e-12);
     const delta0 = rating - ratingBefore;
-    const windowStart0 = parseTimestamp(input.occurredAt) - rules.declineCap.windowDays * MS_PER_DAY;
+    const windowStart0 = parseTimestamp(input.occurredAt) - rules.declineTaper.windowDays * MS_PER_DAY;
     const kept = input.recentDeclines.filter((d) => parseTimestamp(d.at) > windowStart0);
     return {
       rating,
@@ -161,17 +163,20 @@ export function applyRules(input: RuleInput): RuleOutput {
     );
   }
 
-  // 7. Decline cap: total drops inside the rolling window stay under the cap.
+  // 7. Decline taper: drops count in full until the window's total reaches
+  // startsAt; past it, each further drop counts less, but never zero.
   const eventMs = parseTimestamp(input.occurredAt);
-  const windowStart = eventMs - rules.declineCap.windowDays * MS_PER_DAY;
+  const windowStart = eventMs - rules.declineTaper.windowDays * MS_PER_DAY;
   const inWindow = input.recentDeclines.filter((d) => parseTimestamp(d.at) > windowStart);
   const used = inWindow.reduce((s, d) => s + d.amount, 0);
   {
     const before = delta;
-    if (delta < 0) delta = Math.max(delta, -Math.max(0, rules.declineCap.amount - used));
-    record("decline_cap", before, delta, {
-      amount: rules.declineCap.amount,
-      window_days: rules.declineCap.windowDays,
+    const taper = rules.declineTaper;
+    if (delta < 0) delta = -taperedDrop(used, -delta, taper.startsAt, taper.halfAfter);
+    record("decline_taper", before, delta, {
+      starts_at: taper.startsAt,
+      half_after: taper.halfAfter,
+      window_days: taper.windowDays,
       used,
     });
   }
@@ -196,4 +201,30 @@ export function applyRules(input: RuleInput): RuleOutput {
     fired: applications.filter((a) => a.fired).map((a) => a.rule),
     exemptFromOverlay: exempt,
   };
+}
+
+/**
+ * How much the next bit of drop counts once `used` has dropped inside the
+ * window: 1 up to `startsAt`, then 1 / (1 + beyond / halfAfter).
+ */
+export function taperMultiplier(used: number, startsAt: number, halfAfter: number): number {
+  return 1 / (1 + Math.max(0, used - startsAt) / halfAfter);
+}
+
+/**
+ * The drop applied for a `raw` drop after `used` has already dropped inside the
+ * window. Every bit of raw drop counts at `taperMultiplier` of the running
+ * total, so one drop split across several events gives the same total as one
+ * event. Past `startsAt`, applied drop x needs raw x + x^2 / (2 halfAfter); its
+ * inverse needs only a square root, which is correctly rounded, so the result is
+ * the same on every machine.
+ */
+export function taperedDrop(used: number, raw: number, startsAt: number, halfAfter: number): number {
+  const u = Math.max(0, used);
+  const free = Math.max(0, startsAt - u);
+  if (raw <= free) return raw;
+  const beforeX = Math.max(0, u - startsAt);
+  const rawBeyond = beforeX + (beforeX * beforeX) / (2 * halfAfter) + (raw - free);
+  const afterX = halfAfter * (Math.sqrt(1 + (2 * rawBeyond) / halfAfter) - 1);
+  return Math.min(raw, free + Math.max(0, afterX - beforeX));
 }

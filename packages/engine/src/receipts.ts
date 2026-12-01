@@ -92,7 +92,7 @@ export function buildReceipt(input: ReceiptInput): Receipt {
   );
   add("returning_after_break", fired.has("returning_protection"));
   add("decline_damped", fired.has("decline_damping"));
-  add("decline_capped", fired.has("decline_cap"));
+  add("decline_tapered", fired.has("decline_taper"));
   add("gain_held", fired.has("large_gain_hold"));
   add("gain_released", fired.has("held_gain_release") && state.heldGain < pre.heldGain && delta > 0);
   add("correction_active", fired.has("correction_overlay"));

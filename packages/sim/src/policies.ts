@@ -22,7 +22,7 @@ export const NEUTRAL_RULES: PolicyConfig["rules"] = {
   upwardBias: { gainMultiplier: 1 },
   declineDamping: { lossMultiplier: 1 },
   returningProtection: { awayDays: 3650, events: 1, lossMultiplier: 1 },
-  declineCap: { amount: 10, windowDays: 30 },
+  declineTaper: { startsAt: 10, halfAfter: 10, windowDays: 30 },
   largeGain: { perEventThreshold: 10, minGamesToExceed: 1 },
 };
 
@@ -31,7 +31,7 @@ export const GLASSRANK_RULES: PolicyConfig["rules"] = {
   upwardBias: { gainMultiplier: 1.2 },
   declineDamping: { lossMultiplier: 0.6 },
   returningProtection: { awayDays: 60, events: 3, lossMultiplier: 0.5 },
-  declineCap: { amount: 0.2, windowDays: 30 },
+  declineTaper: { startsAt: 0.2, halfAfter: 0.1, windowDays: 30 },
   largeGain: { perEventThreshold: 0.3, minGamesToExceed: 6 },
 };
 

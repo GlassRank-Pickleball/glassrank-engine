@@ -18,7 +18,8 @@ Evidence layer (`bayes_v0`):
 Community rules: unchanged from the draft (provisional period 8 events,
 upward bias 1.2×, drops at 0.6× the gap, returning players protected for 3
 events at 0.5×, decline cap 0.2 per 30 days, large-gain threshold 0.3 unless
-6+ games).
+6+ games). The cap was later replaced by a decline taper; see "Decline taper"
+below.
 
 ## How it was chosen
 
@@ -64,6 +65,44 @@ Bias is rating minus true skill; negative means rated too low.
 v1 is better in every community on prediction, overall error, newcomers,
 damage from an inflating host, and the size of the largest drop, and matches
 the draft for fast improvers.
+
+## Decline taper (Dec 2026)
+
+The draft capped total drops at 0.2 per rolling 30 days. Once a player hit
+the cap, further bad results that month did not move the displayed rating at
+all, which gives a capped player nothing to lose for the rest of the window.
+The evidence estimate kept falling, but the rating only caught up later, and
+only after another below-expected event.
+
+v1 replaces the cap with a taper (`declineTaper`): drops count in full until
+the window's total reaches `startsAt` (0.2); past it, each further bit of drop
+counts `1 / (1 + beyond / halfAfter)` with `halfAfter` 0.1, so half once the
+total reaches 0.3, a third at 0.4, and never zero. The applied amount is the
+integral of that multiplier, so splitting one drop across several events gives
+the same total.
+
+How often it matters, after the provisional period (seeds 1-5, mean): the cap
+limited a drop in about 1% of events and froze the rating completely in about
+0.7-0.85%. Under the taper nothing freezes; the median drop for a player
+already past 0.2 is about 0.029 (0.035-0.040 with no limit at all).
+
+| Mix | Setting | Log loss | RMSE | Returners | Decliners |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Typical | cap 0.2 (old) | 0.6458 | 0.2145 | +0.125 | -0.054 |
+| Typical | taper 0.2 / 0.1 | 0.6458 | 0.2149 | +0.122 | -0.055 |
+| Typical | no limit | 0.6458 | 0.2151 | +0.121 | -0.055 |
+| Growing | cap 0.2 (old) | 0.6465 | 0.3541 | +0.059 | -0.213 |
+| Growing | taper 0.2 / 0.1 | 0.6465 | 0.3546 | +0.057 | -0.213 |
+| Mature | cap 0.2 (old) | 0.6482 | 0.1569 | +0.215 | +0.075 |
+| Mature | taper 0.2 / 0.1 | 0.6482 | 0.1570 | +0.212 | +0.074 |
+| Overclaiming | cap 0.2 (old) | 0.6480 | 0.2064 | +0.309 | +0.128 |
+| Overclaiming | taper 0.2 / 0.1 | 0.6480 | 0.2063 | +0.306 | +0.127 |
+
+Every difference is within run-to-run noise; `halfAfter` 0.05 and 0.2 gave
+the same picture. The change is about incentives, which the simulator does not
+model: its players never play differently because of their rating. The
+trade-off is that someone losing on purpose can lower their rating a little
+faster than under the hard cap; damping and the taper still make that slow.
 
 ## Costs and open issues
 

@@ -80,7 +80,7 @@ const MUTATIONS: Mutation[] = [
   { name: "empty matches", file: "event.json", document: "EventInput", schema: EventInput, mutate: (e) => { e.matches = []; } },
   { name: "unknown evidence model", file: "policy.json", document: "PolicyConfig", schema: PolicyConfig, mutate: (p) => { p.evidence.model = "trueskill"; } },
   { name: "loss multiplier above 1", file: "policy.json", document: "PolicyConfig", schema: PolicyConfig, mutate: (p) => { p.rules.declineDamping.lossMultiplier = 1.2; } },
-  { name: "overlay adjusting the decline cap", file: "overlay.json", document: "CorrectionOverlay", schema: CorrectionOverlay, mutate: (o) => { o.adjust.declineCapAmount = 0.5; } },
+  { name: "overlay adjusting the decline taper", file: "overlay.json", document: "CorrectionOverlay", schema: CorrectionOverlay, mutate: (o) => { o.adjust.declineTaperStartsAt = 0.5; } },
   { name: "overlay with http rationale", file: "overlay.json", document: "CorrectionOverlay", schema: CorrectionOverlay, mutate: (o) => { o.rationaleUrl = "http://example.org"; } },
   { name: "seed with birth year", file: "rate-request.json", document: "RateRequest", schema: RateRequest, mutate: (r) => { r.priors[2].seed.birthYear = 1970; } },
   { name: "prior with unknown kind", file: "rate-request.json", document: "RateRequest", schema: RateRequest, mutate: (r) => { r.priors[0].kind = "guess"; } },

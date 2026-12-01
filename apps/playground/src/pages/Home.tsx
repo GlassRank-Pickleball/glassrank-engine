@@ -40,8 +40,8 @@ const DIFFERENCES = [
   { Icon: TrendingUp, title: "Built for players who improve", body: "Ratings stay responsive however much you play, and a strong night counts in full." },
   {
     Icon: ShieldCheck,
-    title: "Gentle, capped declines",
-    body: "A night at or above expectations never lowers your rating. Other drops are softened and capped each month, and your first events back from a break are protected.",
+    title: "Gentle declines",
+    body: "A night at or above expectations never lowers your rating. Other drops are softened, a rough month is softened more, and your first events back from a break are protected.",
   },
   { Icon: Eye, title: "Nothing is secret", body: "The rating engine is open source. Every rule, and every change to the rules, is public." },
 ];

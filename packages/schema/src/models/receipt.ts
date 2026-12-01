@@ -36,7 +36,7 @@ export const RuleName = s.enumOf([
   "correction_overlay",
   "large_gain_hold",
   "held_gain_release",
-  "decline_cap",
+  "decline_taper",
   "scale_bounds",
 ]);
 
@@ -51,7 +51,7 @@ export const ReasonCode = s.enumOf([
   "lost_to_lower_rated",
   "returning_after_break",
   "decline_damped",
-  "decline_capped",
+  "decline_tapered",
   "gain_held",
   "gain_released",
   "matches_voided",

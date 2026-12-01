@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CorrectionOverlay, EffectivePolicy, PolicyConfig } from "@glassrank/schema";
 import { describe, expect, it } from "vitest";
-import { applyRules, type RuleInput } from "./rules";
+import { applyRules, taperMultiplier, taperedDrop, type RuleInput } from "./rules";
 
 const fixtures = join(import.meta.dirname, "../../schema/fixtures");
 const base: PolicyConfig = JSON.parse(readFileSync(join(fixtures, "policy.json"), "utf8"));
 const overlay: CorrectionOverlay = JSON.parse(readFileSync(join(fixtures, "overlay.json"), "utf8"));
 // gainMultiplier 1.25, lossMultiplier 0.6, returning: 60 days / 3 events / 0.5,
-// cap 0.15 per 30 days, large gain 0.25 unless 6+ games.
+// taper from 0.15 per 30 days (half after 0.1 more), large gain 0.25 unless 6+ games.
 const policy: EffectivePolicy = { base, overlay: null };
 
 function run(overrides: Partial<RuleInput>) {
@@ -59,7 +59,7 @@ describe("policy rules", () => {
     expect(r.fired).toContain("returning_protection");
   });
 
-  it("caps total decline inside the rolling window", () => {
+  it("tapers drops inside the rolling window without stopping them", () => {
     const r = run({
       muAfter: 3.0,
       recentDeclines: [
@@ -67,9 +67,22 @@ describe("policy rules", () => {
         { at: "2026-11-07T14:00:00Z", eventId: "recent", amount: 0.1 },
       ],
     });
-    expect(r.rating).toBeCloseTo(3.5 - 0.05, 12);
-    expect(r.fired).toContain("decline_cap");
+    // Damped drop 0.3: 0.05 counts in full up to 0.15, the other 0.25 tapers.
+    expect(r.rating).toBeCloseTo(3.5 - (0.05 + 0.1 * (Math.sqrt(6) - 1)), 12);
+    expect(r.fired).toContain("decline_taper");
     expect(r.recentDeclines.map((d) => d.eventId)).toEqual(["recent", "evt"]);
+  });
+
+  it("leaves drops alone until the window total reaches the taper start", () => {
+    const r = run({ muAfter: 3.4, recentDeclines: [{ at: "2026-11-07T14:00:00Z", eventId: "recent", amount: 0.05 }] });
+    expect(r.rating).toBeCloseTo(3.5 - 0.06, 12);
+    expect(r.fired).not.toContain("decline_taper");
+  });
+
+  it("still lowers the rating long after the taper start", () => {
+    const r = run({ muAfter: 3.4, recentDeclines: [{ at: "2026-11-07T14:00:00Z", eventId: "recent", amount: 1 }] });
+    expect(r.rating).toBeLessThan(3.5);
+    expect(r.fired).toContain("decline_taper");
   });
 
   it("holds a large gain until there is enough evidence, then releases it", () => {
@@ -129,3 +142,32 @@ function baseInput(): RuleInput {
     priorEvents: 20,
   };
 }
+
+describe("decline taper", () => {
+  const start = 0.2;
+  const half = 0.1;
+
+  it("counts drops in full up to the start, then at half once another halfAfter has dropped", () => {
+    expect(taperedDrop(0, 0.2, start, half)).toBe(0.2);
+    expect(taperMultiplier(0.15, start, half)).toBe(1);
+    expect(taperMultiplier(0.3, start, half)).toBeCloseTo(0.5, 12);
+    expect(taperMultiplier(0.5, start, half)).toBeCloseTo(0.25, 12);
+  });
+
+  it("gives the same total whether a drop comes in one event or several", () => {
+    const once = taperedDrop(0, 0.6, start, half);
+    let used = 0;
+    for (const raw of [0.1, 0.15, 0.05, 0.2, 0.1]) used += taperedDrop(used, raw, start, half);
+    expect(used).toBeCloseTo(once, 12);
+  });
+
+  it("never stops a drop, and never makes it bigger", () => {
+    for (const used of [0, 0.1, 0.2, 0.5, 1, 3]) {
+      for (const raw of [0.001, 0.05, 0.3, 2]) {
+        const d = taperedDrop(used, raw, start, half);
+        expect(d).toBeGreaterThan(0);
+        expect(d).toBeLessThanOrEqual(raw);
+      }
+    }
+  });
+});

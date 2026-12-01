@@ -11,7 +11,7 @@ and `@glassrank/cli`. Schema 0.1.0, engine 0.1.0.
 - Engine: `rate`, `predict`, `forecast`, `replay`, `verify`, and
   `explainReceipt`. Evidence models `elo_baseline` and `bayes_v0`; community
   rules for provisional ratings, upward bias, decline damping, returning
-  players, correction overlays, large-gain holds, a rolling decline cap, and
+  players, correction overlays, large-gain holds, a rolling decline taper, and
   scale bounds.
 - `glassrank` command-line tool and conformance cases for checking other
   implementations.

@@ -136,10 +136,10 @@ describe("policy rules", () => {
     ]);
   });
 
-  it("does not let an overlay touch the decline cap", () => {
+  it("does not let an overlay touch the decline taper", () => {
     const o = clone(overlay);
-    o.adjust.declineCapAmount = 0.5;
-    expect(messages(CorrectionOverlay, o)).toEqual(["/adjust/declineCapAmount: unknown property"]);
+    o.adjust.declineTaperStartsAt = 0.5;
+    expect(messages(CorrectionOverlay, o)).toEqual(["/adjust/declineTaperStartsAt: unknown property"]);
   });
 
   it("rejects overlapping overlays in a schedule", () => {

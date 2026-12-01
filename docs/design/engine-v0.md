@@ -21,14 +21,15 @@ Status: working design. Captured from the founding design discussions (Nov 2026)
 - **Policy layer**: community rules applied on top of the evidence:
   - upward bias (gains apply readily),
   - damped declines,
-  - monthly cap on total decline,
+  - a monthly taper on total decline: past a set amount, further drops count
+    less and less, but never zero,
   - no inactivity decay; instead uncertainty widens after time away, so early
     results back move a player up quickly and down only modestly,
   - evidence threshold for large gains.
 - **Correction dial**: a published, versioned policy config that can temporarily
   reduce loss damping (results count closer to face value) to counter scale
   inflation. Corrections are small, announced, evidence-based, and expire unless
-  renewed. Protections for returning players and the monthly drop cap stay on.
+  renewed. Protections for returning players and the monthly decline taper stay on.
 - **Scale**: 2.0 to 8.0 style. New-player starting rating is a tunable parameter.
 
 ## Inputs that affect weighting

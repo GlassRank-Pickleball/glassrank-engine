@@ -95,7 +95,8 @@ export const EVIDENCE_KNOBS: readonly Knob[] = [
 export const RULE_KNOBS: readonly Knob[] = [
   { name: "gainMultiplier", values: [1.0, 1.1, 1.2, 1.35, 1.5], get: (p) => p.rules.upwardBias.gainMultiplier, set: (p, v) => setRules(p, { upwardBias: { gainMultiplier: v } }) },
   { name: "lossMultiplier", values: [0.4, 0.5, 0.6, 0.7, 0.8], get: (p) => p.rules.declineDamping.lossMultiplier, set: (p, v) => setRules(p, { declineDamping: { lossMultiplier: v } }) },
-  { name: "declineCap", values: [0.1, 0.15, 0.2, 0.25], get: (p) => p.rules.declineCap.amount, set: (p, v) => setRules(p, { declineCap: { ...p.rules.declineCap, amount: v } }) },
+  { name: "declineTaperStart", values: [0.1, 0.15, 0.2, 0.25], get: (p) => p.rules.declineTaper.startsAt, set: (p, v) => setRules(p, { declineTaper: { ...p.rules.declineTaper, startsAt: v } }) },
+  { name: "declineTaperHalf", values: [0.05, 0.1, 0.2], get: (p) => p.rules.declineTaper.halfAfter, set: (p, v) => setRules(p, { declineTaper: { ...p.rules.declineTaper, halfAfter: v } }) },
   { name: "provisionalEvents", values: [5, 8, 12], get: (p) => p.rules.provisionalPeriod.events, set: (p, v) => setRules(p, { provisionalPeriod: { ...p.rules.provisionalPeriod, events: v } }) },
   { name: "largeGainThreshold", values: [0.2, 0.3, 0.45], get: (p) => p.rules.largeGain.perEventThreshold, set: (p, v) => setRules(p, { largeGain: { ...p.rules.largeGain, perEventThreshold: v } }) },
 ];

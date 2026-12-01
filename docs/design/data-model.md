@@ -73,15 +73,15 @@ defaults: the bytes that were validated are the bytes that get hashed.
 - **Two layers in the state.** `RatingState.rating` is the displayed rating.
   `evidence {mu, sigma}` is what results alone say. Policy bookkeeping is in
   explicit fields (`heldGain`, `recentDeclines`) rather than an untyped bag.
-- **Decline cap uses a rolling window** (`declineCap.windowDays`), so there is
-  no time zone question. A calendar-month cap remains an open question.
+- **Decline taper uses a rolling window** (`declineTaper.windowDays`), so there
+  is no time zone question. A calendar-month window remains an open question.
 - **Provisional ratings are a range.** While a player is inside the policy's
   provisional period, state and receipts carry `provisional: { eventsRemaining,
   low, high }`, and apps show the range instead of one number. This removes
   most of the reason to overclaim a starting rating, and an honest newcomer
   who guessed high sees a range settle rather than a number fall.
 - **Overlays can adjust only** `lossMultiplier`, `largeGainThreshold`, and
-  `defaultRating`. The decline cap and returning-player protection are not
+  `defaultRating`. The decline taper and returning-player protection are not
   adjustable by an overlay, and the schema enforces this.
 - **Receipts are structured.** The headline is reason codes plus numeric facts;
   the sentence is rendered from them later, so wording can change without
@@ -105,7 +105,7 @@ same minor version; any patch is accepted. A patch never changes shapes.
 
 ## Open questions this draft leaves open
 
-- Calendar-month vs. rolling decline cap (draft uses rolling).
+- Calendar-month vs. rolling decline taper window (draft uses rolling).
 - Exemption rules for corrections beyond "away at least N days".
 - The large-gain rule's exact semantics (draft: gain above `perEventThreshold`
   is held unless the event had `minGamesToExceed` games).

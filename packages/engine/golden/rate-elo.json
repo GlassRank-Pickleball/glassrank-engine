@@ -251,8 +251,9 @@
             "events": 3,
             "lossMultiplier": 0.5
           },
-          "declineCap": {
-            "amount": 0.15,
+          "declineTaper": {
+            "startsAt": 0.15,
+            "halfAfter": 0.1,
             "windowDays": 30
           },
           "largeGain": {
@@ -266,7 +267,7 @@
   },
   "output": {
     "schemaVersion": "0.1.0",
-    "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39",
+    "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a",
     "states": [
       {
         "schemaVersion": "0.1.0",
@@ -302,8 +303,8 @@
           "eventId": "evt-2026-11-14-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       },
       {
@@ -340,8 +341,8 @@
           "eventId": "evt-2026-11-14-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       },
       {
@@ -378,8 +379,8 @@
           "eventId": "evt-2026-11-14-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       },
       {
@@ -410,8 +411,8 @@
           "eventId": "evt-2026-11-14-oakridge-rr",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       }
     ],
@@ -628,12 +629,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": 0,
               "after": 0,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0.021
               }
@@ -654,9 +656,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
           "overlayId": null,
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       },
       {
@@ -871,12 +873,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": -0.028181962,
               "after": -0.028181962,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -897,9 +900,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
           "overlayId": null,
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       },
       {
@@ -1115,12 +1118,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": -0.006361354,
               "after": -0.006361354,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -1141,9 +1145,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
           "overlayId": null,
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       },
       {
@@ -1358,12 +1362,13 @@
               }
             },
             {
-              "rule": "decline_cap",
+              "rule": "decline_taper",
               "fired": false,
               "before": 0.016370414,
               "after": 0.016370414,
               "params": {
-                "amount": 0.15,
+                "starts_at": 0.15,
+                "half_after": 0.1,
                 "window_days": 30,
                 "used": 0
               }
@@ -1384,9 +1389,9 @@
           "schemaVersion": "0.1.0",
           "engineVersion": "0.1.0",
           "policyId": "example-2026.0",
-          "policyHash": "sha256:ad718ff5517eb3956b7826d870a129d920be8e4b95f1930fa90b7c8d331c8394",
+          "policyHash": "sha256:c3ea999d38c9be5899a87513defd6abd965c3e2e5f744a67c929db753047d9c3",
           "overlayId": null,
-          "inputHash": "sha256:7c7f203077806faa0ac07f8fd00e04be9447a63b123444bb0201bd9cd4274e39"
+          "inputHash": "sha256:de56a615d2b9d2c340480dde289cad8674790ad3bbf80197d085ef778f52909a"
         }
       }
     ],

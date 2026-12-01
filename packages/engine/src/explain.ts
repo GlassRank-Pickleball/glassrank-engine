@@ -45,7 +45,7 @@ export function explainReceipt(receipt: Receipt, options: ExplainOptions = {}): 
   const damping = rule("decline_damping");
   let tail = "";
   if (fired("provisional_period")) tail = " Provisional: the rating follows results directly.";
-  else if (fired("decline_cap")) tail = " The decline cap limited the drop.";
+  else if (fired("decline_taper")) tail = " The drop was softened because of other recent drops.";
   else if (damping?.fired && damping.after === 0) tail = " No drop, because the result was at or above expectation.";
   else if (fired("returning_protection")) tail = " Returning-player protection softened the drop.";
   else if (damping?.fired) tail = " The drop was softened.";
@@ -85,7 +85,7 @@ export function explainReceipt(receipt: Receipt, options: ExplainOptions = {}): 
   }
   if (fired("provisional_period")) {
     const p = rule("provisional_period")!;
-    details.push(`Provisional event ${p.params["event_number"]} of ${p.params["events"]}: the rating moved straight to the evidence estimate, with no damping, cap, or bias.`);
+    details.push(`Provisional event ${p.params["event_number"]} of ${p.params["events"]}: the rating moved straight to the evidence estimate, with no damping, taper, or bias.`);
   }
   const bias = rule("upward_bias");
   if (bias !== undefined && !fired("provisional_period") && bias.before > 0) {
@@ -119,9 +119,12 @@ export function explainReceipt(receipt: Receipt, options: ExplainOptions = {}): 
         : `This event pointed down, so ${f3(release.params["forfeited"] ?? 0)} of the held gain was dropped.`,
     );
   }
-  const cap = rule("decline_cap");
-  if (cap?.fired) {
-    details.push(`Decline cap: ${f3(cap.params["used"] ?? 0)} of the ${f2(cap.params["amount"] ?? 0)} allowed per ${cap.params["window_days"]} days was already used, so only ${signed(cap.after)} of the ${signed(cap.before)} drop applied.`);
+  const taper = rule("decline_taper");
+  if (taper?.fired) {
+    details.push(
+      `Decline taper: the rating had already dropped ${f3(taper.params["used"] ?? 0)} in the last ${taper.params["window_days"]} days. ` +
+        `Drops count in full up to ${f2(taper.params["starts_at"] ?? 0)}, then less and less (half once another ${f2(taper.params["half_after"] ?? 0)} has dropped), so the ${signed(taper.before)} drop became ${signed(taper.after)}.`,
+    );
   }
   if (fired("scale_bounds")) details.push("The rating reached the edge of the scale.");
   details.push(`Final change: ${signed(h.delta)}, from ${f3(receipt.before.rating)} to ${f3(receipt.after.rating)}.`);

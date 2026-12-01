@@ -103,7 +103,7 @@
                       "correction_overlay",
                       "large_gain_hold",
                       "held_gain_release",
-                      "decline_cap",
+                      "decline_taper",
                       "scale_bounds"
                     ]
                   }

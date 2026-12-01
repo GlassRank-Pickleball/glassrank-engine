@@ -118,8 +118,13 @@ export const RulesConfig = s.object({
     events: s.integer({ minimum: 1, maximum: 20, description: "How many events back the protection lasts." }),
     lossMultiplier: s.number({ minimum: 0, maximum: 1, description: "Extra multiplier on losses while protected." }),
   }),
-  declineCap: s.object({
-    amount: s.number({ exclusiveMinimum: 0, maximum: 10, description: "Max total decline inside the window." }),
+  declineTaper: s.object({
+    startsAt: s.number({ minimum: 0, maximum: 10, description: "Total drop inside the window that counts in full." }),
+    halfAfter: s.number({
+      exclusiveMinimum: 0,
+      maximum: 10,
+      description: "Past startsAt, further drops count 1 / (1 + beyond / halfAfter): half once this much more has dropped. Never zero.",
+    }),
     windowDays: s.integer({ minimum: 1, maximum: 366, description: "Rolling window length." }),
   }),
   largeGain: s.object({
@@ -145,7 +150,7 @@ export const PolicyConfig = s.object(
 
 /**
  * A temporary correction-dial setting. It may adjust only the levers listed
- * in `adjust`. The decline cap and returning-player protection cannot be
+ * in `adjust`. The decline taper and returning-player protection cannot be
  * changed by an overlay. It is announced before it takes effect and expires
  * unless renewed by a new overlay.
  */

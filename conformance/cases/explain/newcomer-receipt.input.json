@@ -196,7 +196,7 @@
           "params": {}
         },
         {
-          "rule": "decline_cap",
+          "rule": "decline_taper",
           "fired": false,
           "before": -0.420698341,
           "after": -0.420698341,
@@ -218,9 +218,9 @@
       "schemaVersion": "0.1.0",
       "engineVersion": "0.1.0",
       "policyId": "conformance-bayes",
-      "policyHash": "sha256:8d6823a1f493d6646d3eec78acd2830f17414ae61e757b62b9bbfd918311318a",
+      "policyHash": "sha256:74873122e6305b86812091534bd1e179919bed4d64d0c38f97af2377ca413afb",
       "overlayId": null,
-      "inputHash": "sha256:a0723daea8a921cb1bdd5ac04cc08b20965b722be9025aed6f51f07c0b3de7a4"
+      "inputHash": "sha256:7f4f1d3359115049d4ca30693f9e7ac59b043496864c12f837fdea7161e47c99"
     }
   },
   "eventLabel": "Saturday round robin"

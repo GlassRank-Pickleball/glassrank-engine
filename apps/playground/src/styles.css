@@ -236,6 +236,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 /* Test court: drift across the board */
 .court__drift { padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .court__drift .court__stat { align-content: start; }
+.court__skill { padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.court__skill .court__stat { align-content: start; }
 .chart__key--bar { height: 10px; border: 0; border-radius: 2px; background: var(--series-1); }
 .chart__key--zone { height: 10px; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .drift__zone { fill: color-mix(in srgb, var(--ink) 6%, transparent); }

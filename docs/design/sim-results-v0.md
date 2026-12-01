@@ -95,6 +95,20 @@ to overclaim.
 
 - One seed and one scenario; parameters are untuned.
 - The world's skill model (S-curve rally probability with `k = 0.32`) is a
-  guess, and calibration numbers depend on it.
+  guess, and calibration numbers depend on it. A sweep over `k` (default
+  scenario, seeds 1-5, policies unchanged) shows which conclusions survive:
+
+  | k | game win at 0.25 / 0.5 / 1.0 gap | log loss Elo / GlassRank | RMSE Elo / GlassRank | seed events Elo / GlassRank |
+  |---|---|---|---|---|
+  | 0.20 | 62% / 73% / 87% | 0.703 / 0.675 | 0.275 / 0.245 | 16.4 / 7.9 |
+  | 0.32 | 69% / 82% / 95% | 0.667 / 0.646 | 0.244 / 0.214 | 15.6 / 7.0 |
+  | 0.50 | 77% / 91% / 99% | 0.620 / 0.607 | 0.256 / 0.253 | 15.4 / 6.1 |
+
+  GlassRank predicts better and seeds converge about twice as fast at every
+  `k`. The tracking (RMSE) lead shrinks to within noise at `k = 0.5`, and
+  there new players end rated lower under GlassRank than Elo (bias -0.34 vs.
+  -0.29; at 0.32 they are even), likely because the engine's win scale was
+  set for a flatter world. Log loss falls with `k` for every system (less
+  luck, more predictable games), so compare systems within a row, not across.
 - Bias numbers include the overall drift; compare cohorts against the
   "everyone" row, not against zero.

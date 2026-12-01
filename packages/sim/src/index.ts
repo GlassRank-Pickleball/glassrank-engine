@@ -14,7 +14,7 @@ export { COHORTS, DEFAULT_SCENARIO } from "./scenario";
 export type { ClubSpec, Cohort, CohortSpec, Range, Scenario } from "./scenario";
 export { SKILL_MAX, SKILL_MIN, isActive, trueSkill } from "./players";
 export type { SimPlayer } from "./players";
-export { playSideOutGame, rallyWinProbability } from "./scores";
+export { playSideOutGame, rallyWinProbability, sideOutGameWinProbability } from "./scores";
 export type { GameRules } from "./scores";
 export { generateWorld, scenarioStartMs, trueSkillAt } from "./world";
 export type { ManipulatedGame, SimWorld } from "./world";

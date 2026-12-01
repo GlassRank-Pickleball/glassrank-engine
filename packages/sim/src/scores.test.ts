@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Rng } from "./rng";
-import { playSideOutGame, rallyWinProbability } from "./scores";
+import { playSideOutGame, rallyWinProbability, sideOutGameWinProbability } from "./scores";
 
 const RULES = { target: 11, winBy: 2 };
 const K = 0.32;
@@ -60,5 +60,32 @@ describe("playSideOutGame", () => {
     expect(results.map((r) => r.avgMargin)).toEqual([...results.map((r) => r.avgMargin)].sort((a, b) => a - b));
     expect(results[0]!.winRate).toBeGreaterThan(0.6);
     expect(results[2]!.winRate).toBeGreaterThan(0.9);
+  });
+});
+
+describe("sideOutGameWinProbability", () => {
+  it("matches played-out games", () => {
+    for (const gap of [0, 0.25, 0.5, 1]) {
+      const exact = sideOutGameWinProbability(rallyWinProbability(3.5 + gap, 3.5, K), RULES);
+      expect(Math.abs(exact - simulate(gap, 20_000).winRate)).toBeLessThan(0.01);
+    }
+  });
+
+  it("is about even at equal skill and rises with the rally edge", () => {
+    expect(Math.abs(sideOutGameWinProbability(0.5, RULES) - 0.5)).toBeLessThan(0.03);
+    let prev = 0;
+    for (let p = 0.05; p < 1; p += 0.05) {
+      const g = sideOutGameWinProbability(p, RULES);
+      expect(g).toBeGreaterThan(prev);
+      prev = g;
+    }
+    expect(sideOutGameWinProbability(1, RULES)).toBe(1);
+  });
+
+  it("handles other targets and win-by-1", () => {
+    for (const rules of [{ target: 15, winBy: 2 }, { target: 11, winBy: 1 }, { target: 21, winBy: 2 }]) {
+      const g = sideOutGameWinProbability(0.55, rules);
+      expect(g > 0.5 && g < 1).toBe(true);
+    }
   });
 });

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { countAction } from "../analytics";
 import { Design } from "../court/design/Design";
 import { DriftSection } from "../court/DriftSection";
+import { SkillSection } from "../court/SkillSection";
 import { EventDetail, WhyPanel, type Namer } from "../court/PlayerWhy";
 import { RatingChart, weekOf } from "../court/RatingChart";
 import { FEEDBACK_FORM, feedbackLink, playerLabel, type FeedbackLink } from "../sim/feedback";
@@ -537,6 +538,8 @@ function Results(props: {
           document.getElementById("follow-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }}
       />
+
+      <SkillSection rallyK={recipe.world.rallyK} />
 
       <p className="t-small muted court__note">
         <Play {...small} />

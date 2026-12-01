@@ -1,5 +1,6 @@
 import { GlassPanel } from "@glassrank/design";
 import { SOURCE_URL } from "../links";
+import { Link } from "../router";
 
 const STEPS = [
   {
@@ -43,6 +44,16 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
+      <GlassPanel>
+        <h2 className="t-title">See the math, step by step</h2>
+        <p className="muted-2">
+          Follow one made-up player through a league night: what the ratings expected, how far the results moved them, and what each rule
+          did. Every number is computed live by the engine.
+        </p>
+        <p>
+          <Link to="/how-it-works/details">How a rating changes, in detail →</Link>
+        </p>
+      </GlassPanel>
       <GlassPanel>
         <h2 className="t-title">Nothing is secret</h2>
         <p className="muted-2">

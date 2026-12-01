@@ -4,6 +4,7 @@ import { Header } from "./layout/Header";
 import { Home } from "./pages/Home";
 import { HowItWorks } from "./pages/HowItWorks";
 import { NotFound } from "./pages/NotFound";
+import { RatingMath } from "./pages/RatingMath";
 import { TestCourt } from "./pages/TestCourt";
 import { Updates } from "./pages/Updates";
 import { countPage } from "./analytics";
@@ -12,6 +13,7 @@ import { href, usePath } from "./router";
 const ROUTES: Record<string, { readonly title: string; readonly Page: () => JSX.Element }> = {
   "/": { title: "GlassRank: pickleball ratings you can see through", Page: Home },
   "/how-it-works": { title: "How it works · GlassRank", Page: HowItWorks },
+  "/how-it-works/details": { title: "How a rating changes · GlassRank", Page: RatingMath },
   "/test-court": { title: "Test court · GlassRank", Page: TestCourt },
   "/updates": { title: "Get updates · GlassRank", Page: Updates },
 };

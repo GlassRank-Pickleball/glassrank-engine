@@ -4,6 +4,7 @@ import { App } from "./App";
 import { Home } from "./pages/Home";
 import { HowItWorks } from "./pages/HowItWorks";
 import { NotFound } from "./pages/NotFound";
+import { RatingMath } from "./pages/RatingMath";
 import { TestCourt } from "./pages/TestCourt";
 import { Updates } from "./pages/Updates";
 
@@ -35,7 +36,8 @@ describe("pages render", () => {
   });
 
   it.each([
-    ["how it works", HowItWorks, "Two layers, one receipt"],
+    ["how it works", HowItWorks, "How a rating changes, in detail"],
+    ["how a rating changes", RatingMath, "How a rating changes"],
     ["test court", TestCourt, "Put GlassRank to the test"],
     ["updates", Updates, "Get updates"],
     ["not found", NotFound, "Page not found"],

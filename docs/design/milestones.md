@@ -39,3 +39,7 @@ the engine, so there is a baseline to beat from the first engine commit.
   ratings drift apart from others and speed up the flow of rating points
   through play between and within them. Starts with a "shark pool" simulator
   experiment.
+- **Within-event adjustment** (`within-event-adjustment.md`): table-tennis
+  style re-rating of a player who far outperforms their rating, so their
+  opponents lose less. Tested on league nights and not adopted; revisit with
+  tournament-heavy play or pilot data.

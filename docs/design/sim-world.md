@@ -51,7 +51,7 @@ generator changes on purpose.
 
 ## Known simplifications
 
-- Doubles only; no singles events yet.
+- Doubles only, by choice: doubles is by far the more popular game. The engine rates singles separately (see data-model.md), but the sim does not explore it.
 - Groups are exactly four; real round robins also run fives with byes.
 - One game per match; no best-of-three.
 - No serve advantage beyond what side-out scoring implies.

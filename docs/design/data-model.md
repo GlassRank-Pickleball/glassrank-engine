@@ -60,8 +60,13 @@ defaults: the bytes that were validated are the bytes that get hashed.
   `verified_host`, `provisional_host`, or `video_verified`; a host or video must
   vouch for every rated event. Player confirmation can still matter inside the
   app, but it never becomes a source tier.
-- **Disciplines** (`singles`, `doubles`) are rated separately. A match's
-  discipline comes from its team size; a 1-v-2 match is rejected.
+- **Disciplines** (`singles`, `doubles`) are rated separately: they are
+  different games, so a player has one rating state per discipline and
+  results in one never move the other. A match's discipline comes from its
+  team size; a 1-v-2 match is rejected. Mixed doubles counts as doubles. An
+  event may hold matches of both kinds; each player then gets a state and a
+  receipt per discipline they played. A player's first singles event starts
+  from a singles seed, never from their doubles rating.
 - **Trust is an input, not a computation.** Each match carries
   `trust: {weight, voided, reason?}`. The policy maps the event's source tier
   to a weight (`sourceWeights`), so that mapping is public. Voided matches stay

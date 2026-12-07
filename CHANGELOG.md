@@ -13,6 +13,8 @@ and `@glassrank/cli`. Schema 0.1.0, engine 0.1.0.
   rules for provisional ratings, upward bias, decline damping, returning
   players, correction overlays, large-gain holds, a rolling decline taper, and
   scale bounds.
+- Separate singles and doubles ratings: one state per player per discipline,
+  and results in one never move the other.
 - `glassrank` command-line tool and conformance cases for checking other
   implementations.
 - `@glassrank/sim`: simulated communities, metrics, policy tuning, and

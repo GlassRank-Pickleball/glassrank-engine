@@ -23,6 +23,9 @@
   --ball-ink: #2A2205;
   --gain: #0B6E8A;
   --loss: #B04A14;
+  --danger: #B42318;
+  --on-danger: #FFFFFF;
+  --danger-tint: #FEF3F2;
   --focus: var(--forest);
   --series-1: #2A78D6;
   --series-2: #EB6834;
@@ -70,6 +73,9 @@
     --ball-ink: #2A2205;
     --gain: #4CC3E0;
     --loss: #F28C4E;
+    --danger: #F97066;
+    --on-danger: #0D1411;
+    --danger-tint: #3A1A17;
     --focus: var(--forest);
     --series-1: #3987E5;
     --series-2: #D95926;
@@ -102,6 +108,9 @@
   --ball-ink: #2A2205;
   --gain: #4CC3E0;
   --loss: #F28C4E;
+  --danger: #F97066;
+  --on-danger: #0D1411;
+  --danger-tint: #3A1A17;
   --focus: var(--forest);
   --series-1: #3987E5;
   --series-2: #D95926;

@@ -15,6 +15,11 @@
 .gr-btn--secondary:hover { background: var(--glass); }
 .gr-btn--ghost { background: transparent; color: var(--forest); }
 .gr-btn--ghost:hover { background: var(--glass); }
+/* Destructive actions: outlined for the first click, filled for the confirming one. */
+.gr-btn--danger { background: var(--danger); color: var(--on-danger); }
+.gr-btn--danger:hover { filter: brightness(0.92); }
+.gr-btn--danger-quiet { background: var(--surface); color: var(--danger); border-color: var(--danger); }
+.gr-btn--danger-quiet:hover { background: var(--danger-tint); }
 .gr-btn--sm { min-height: 36px; padding: 0 var(--space-3); font-size: 14px; }
 .gr-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 

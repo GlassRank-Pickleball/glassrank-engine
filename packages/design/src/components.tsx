@@ -3,7 +3,11 @@ import { formatDelta, formatRange, formatRating } from "./format";
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+/**
+ * `danger` is filled, for the click that confirms a destructive action;
+ * `danger-quiet` is outlined, for the click that starts one.
+ */
+type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "danger-quiet";
 interface ButtonBase {
   readonly variant?: ButtonVariant;
   readonly size?: "md" | "sm";

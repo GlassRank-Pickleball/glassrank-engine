@@ -10,13 +10,15 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./src/tokens.css",
-    "./components.css": "./src/components.css"
+    "./components.css": "./src/components.css",
+    "./favicon.svg": "./favicon.svg"
   },
   "files": [
     "dist",
     "src/tokens.css",
     "src/components.css",
-    "tokens.json"
+    "tokens.json",
+    "favicon.svg"
   ],
   "scripts": {
     "build": "tsdown"
